@@ -3,13 +3,14 @@ import Ornament from './Ornament.jsx';
 const photos = [
   {
     src: `${import.meta.env.BASE_URL}images/wedding-photos/ganesh.jpg`,
-    alt: 'Photo of Lord Ganesha',
-    caption: 'Lord Ganesha',
+    alt: 'Traditional devotional artwork',
+    caption: 'Auspicious beginnings',
+    className: 'prelude-ganesha',
   },
   {
     src: `${import.meta.env.BASE_URL}images/wedding-photos/Venkateshwara.jpg`,
-    alt: 'Photo of Lord Venkateswara',
-    caption: 'Lord Venkateswara',
+    alt: 'Traditional devotional artwork',
+    caption: 'A cherished tradition',
   },
 ];
 
@@ -20,22 +21,17 @@ export default function InvitationPrelude({ onOpen }) {
       <div className="prelude-scene">
         <div className="prelude-frame">
           <div className="prelude-halo" aria-hidden="true" />
-          <p className="prelude-overline">A sacred beginning</p>
-          <p className="prelude-mantra">Shree Ganeshaya Namah</p>
-          <h1 className="prelude-title">May every beginning be blessed</h1>
-          <p className="prelude-prompt">With the blessings of our beloved deities</p>
+          <p className="prelude-mantra" lang="sa">॥ श्री गणेशाय नमः ॥</p>
           <div className="prelude-photo-pair">
             {photos.map((photo) => (
               <figure className="prelude-photo-card" key={photo.caption}>
                 <div className="prelude-photo-frame">
-                  <img src={photo.src} alt={photo.alt} />
+                  <img className={photo.className} src={photo.src} alt={photo.alt} />
                 </div>
                 <figcaption>{photo.caption}</figcaption>
               </figure>
             ))}
           </div>
-          <p className="prelude-couple">Tarun Kumar <span>&amp;</span> Sridevi</p>
-          <p className="prelude-date">19 — 21 February 2027</p>
           <Ornament>❈</Ornament>
           <button className="button button-filled prelude-open" type="button" onClick={onOpen}>
             Open Invitation <span aria-hidden="true">→</span>

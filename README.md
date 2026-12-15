@@ -1,4 +1,4 @@
-# Tarun Kumar & Sridevi — Wedding Invitation
+# Tarun & Sridevi — Wedding Invitation
 
 A responsive wedding invitation built with React and Vite.
 
@@ -11,14 +11,14 @@ npm run dev
 
 ## Personalize the invitation
 
-The opening screen currently uses `public/images/wedding-photos/ganesh.jpg` and `public/images/wedding-photos/Venkateshwara.jpg`. Add bride and groom portraits to this folder when ready, then connect them to the couple section.
+The opening screen displays the Sanskrit invocation and the existing devotional photos. Add bride and groom portraits to this folder when ready, then connect them to the couple section.
 - Ceremony dates, descriptions, venues, and the Google Maps URL are in `src/data/weddingData.js`.
-- Change each event's `time` value to an `HH:mm` time to prefill the editable calendar time field. Times are intentionally blank until confirmed.
-- Replace the couple portrait image in `src/components/Couple.jsx` and the family contact labels in `src/components/Contact.jsx`. No phone numbers or addresses are included.
+- Calendar entries are currently date-only; event timings have not been set.
+- Replace the couple portrait image in `src/components/Couple.jsx`.
 - Store photos for later integration in [`public/images/wedding-photos/`](./public/images/wedding-photos/). Suggested names are `bride.jpg`, `groom.jpg`, `ganesha.jpg`, and `venkateswara-padmavathi.jpg`. These photos are not displayed until connected to the website components.
 
 The photo gallery is hidden for now; its component and placeholder data remain available to restore later.
-The welcome screen displays both deity photos with “May every beginning be blessed.” Clicking **Open Invitation** starts the soft synthesized music and reveals the wedding invitation as an animated royal scroll. Browsers generally block audible autoplay until a guest interacts with the page.
+Clicking **Open Invitation** reveals the wedding invitation as an animated royal scroll.
 
 ## Connect RSVPs to Google Sheets
 

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { events, mapsUrl } from '../data/weddingData.js';
 import Ornament from './Ornament.jsx';
 
@@ -15,9 +14,8 @@ function escapeCalendarText(text) {
   return text.replaceAll('\\', '\\\\').replaceAll('\n', '\\n').replaceAll(',', '\\,').replaceAll(';', '\\;');
 }
 
-function downloadCalendarEvent(event, time) {
+function downloadCalendarEvent(event) {
   const date = event.date.replaceAll('-', '');
-  const start = time ? `${date}T${time.replace(':', '')}00` : date;
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -26,8 +24,8 @@ function downloadCalendarEvent(event, time) {
     'BEGIN:VEVENT',
     `UID:${event.id}-${event.date}@tarun-sridevi-wedding`,
     `DTSTAMP:${new Date().toISOString().replaceAll(/[-:]/g, '').replace(/\.\d{3}/, '')}`,
-    time ? `DTSTART:${start}` : `DTSTART;VALUE=DATE:${start}`,
-    `SUMMARY:${escapeCalendarText(`${event.title} — Tarun Kumar & Sridevi`)}`,
+    `DTSTART;VALUE=DATE:${date}`,
+    `SUMMARY:${escapeCalendarText(`${event.title} — Tarun & Sridevi`)}`,
     `DESCRIPTION:${escapeCalendarText(event.description)}`,
     `LOCATION:${escapeCalendarText(event.directions ? mapsUrl : 'At Home')}`,
     'END:VEVENT',
@@ -45,8 +43,6 @@ function downloadCalendarEvent(event, time) {
 }
 
 export default function Events() {
-  const [times, setTimes] = useState(() => Object.fromEntries(events.map((event) => [event.id, event.time])));
-
   return (
     <section className="section events-section" id="events">
       <div className="section-inner">
@@ -66,22 +62,8 @@ export default function Events() {
                 {event.directions ? <span className="pin-icon" aria-hidden="true">⌖</span> : null}
                 <span>{event.venue}</span>
               </div>
-              {event.directions && (
-                <a className="text-link directions-link" href={mapsUrl} target="_blank" rel="noreferrer">
-                  Get Directions <span aria-hidden="true">↗</span>
-                </a>
-              )}
               <div className="event-actions">
-                <label className="time-field">
-                  <span>Time <small>(optional)</small></span>
-                  <input
-                    type="time"
-                    value={times[event.id]}
-                    aria-label={`Optional time for ${event.title}`}
-                    onChange={(e) => setTimes((current) => ({ ...current, [event.id]: e.target.value }))}
-                  />
-                </label>
-                <button className="calendar-button" type="button" onClick={() => downloadCalendarEvent(event, times[event.id])}>
+                <button className="calendar-button" type="button" onClick={() => downloadCalendarEvent(event)}>
                   Add to calendar <span aria-hidden="true">＋</span>
                 </button>
               </div>

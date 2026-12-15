@@ -2,8 +2,8 @@ import { useRef, useState } from 'react';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import Invitation from './components/Invitation.jsx';
-import Couple from './components/Couple.jsx';
 import Events from './components/Events.jsx';
+import Venue from './components/Venue.jsx';
 import Countdown from './components/Countdown.jsx';
 import RSVP from './components/RSVP.jsx';
 import Contact from './components/Contact.jsx';
@@ -31,8 +31,8 @@ export default function App() {
           <main>
             <Hero />
             <ScrollReveal><Invitation /></ScrollReveal>
-            <ScrollReveal><Couple /></ScrollReveal>
             <ScrollReveal><Events /></ScrollReveal>
+            <ScrollReveal><Venue /></ScrollReveal>
             <ScrollReveal><Countdown /></ScrollReveal>
             <ScrollReveal><RSVP /></ScrollReveal>
             <ScrollReveal><Contact /></ScrollReveal>

@@ -37,7 +37,6 @@ export default function RSVP() {
         body: JSON.stringify(response),
       });
       formElement.reset();
-      setStatus(`Thank you, ${name}. Your RSVP request was sent to Google Sheets. This page cannot verify whether it was added to the sheet.`);
     } catch {
       setStatus('We could not send your RSVP. Please check your connection and try again.');
     } finally {
@@ -76,11 +75,6 @@ export default function RSVP() {
             {submitting ? 'Sending…' : 'Send your reply'}
           </button>
           {status && <p className="form-confirmation" role="status">{status}</p>}
-          <p className="privacy-note">
-            {googleSheetsEndpoint
-              ? 'Your RSVP is sent to the couple’s Apps Script endpoint for Google Sheets storage.'
-              : 'Google Sheets is not connected yet; no RSVP will be sent until the owner configures it.'}
-          </p>
         </form>
       </div>
     </section>

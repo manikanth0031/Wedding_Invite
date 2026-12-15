@@ -2,7 +2,7 @@ import Ornament from './Ornament.jsx';
 import { placeholderImage } from '../data/weddingData.js';
 
 const portraits = [
-  { role: 'The Groom', name: 'Tarun Kumar', className: 'groom' },
+  { role: 'The Groom', name: 'Tarun', className: 'groom' },
   { role: 'The Bride', name: 'Sridevi', className: 'bride' },
 ];
 

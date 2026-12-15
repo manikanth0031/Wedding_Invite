@@ -206,10 +206,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .invitation-card::before { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
 .invitation-card::after { right: 10px; bottom: 10px; border-width: 0 1px 1px 0; }
-.invitation-copy { max-width: 680px; margin: 25px auto; color: #5b4440; font-size: clamp(20px, 2.4vw, 25px); line-height: 1.7; }
+.invitation-copy { max-width: 680px; margin: 25px auto; color: #5b4440; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(22px, 2.5vw, 27px); font-weight: 500; line-height: 1.6; letter-spacing: .01em; }
+.invitation-copy p { margin: 0 0 14px; }
+.invitation-copy p:last-child { margin-bottom: 0; }
 .invitation-signoff { margin: 28px 0 0; color: var(--maroon); font-size: 20px; font-style: italic; }
 
 .couple-section { background: #f2e9db; }
+.venue-section { background: #f2e9db; }
 .couple-grid { display: grid; width: min(100%, 820px); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 8vw, 100px); margin: 46px auto 0; }
 .person-card { text-align: center; }
 .portrait-frame { position: relative; width: min(100%, 290px); margin: 0 auto 20px; padding: 8px; border: 1px solid var(--gold); background: var(--ivory); box-shadow: 0 12px 30px rgba(79, 45, 37, .1); }
@@ -248,13 +251,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .event-description { margin: 0 0 18px; color: #66544a; font-size: 17px; line-height: 1.45; }
 .event-venue { display: flex; align-items: center; gap: 7px; margin: auto 0 12px; color: var(--maroon); font-size: 16px; }
 .pin-icon { color: var(--gold); font-size: 21px; }
-.text-link { color: var(--maroon); font-size: 16px; font-weight: 600; text-decoration-color: var(--gold); text-underline-offset: 4px; }
-.directions-link { margin: 0 0 18px; }
-.directions-link span { color: var(--gold); }
 .event-actions { position: relative; z-index: 1; display: flex; width: 100%; flex-direction: column; gap: 8px; margin-top: 7px; padding-top: 12px; border-top: 1px solid #dfcfad; }
-.time-field { display: flex; align-items: center; justify-content: space-between; gap: 5px; color: #755e4a; font-size: 14px; }
-.time-field small { color: #988572; font-size: 12px; }
-.time-field input { width: 108px; padding: 4px 5px; border: 1px solid #dfd1b3; border-radius: 2px; background: #fffdf8; color: var(--ink); }
 .calendar-button { display: flex; justify-content: space-between; padding: 7px 0 2px; border: 0; background: transparent; color: var(--maroon); cursor: pointer; font-size: 15px; text-align: left; }
 .calendar-button span { color: var(--gold); font-size: 19px; line-height: 1; }
 
@@ -265,6 +262,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .countdown-inner { position: relative; z-index: 1; }
 .countdown-section .section-title { color: #fff4dc; }
 .countdown-section .eyebrow { color: var(--gold-light); }
+.countdown-section .countdown-message { text-transform: none; }
 .countdown-date { margin: 0; color: #ead9b7; font-size: 20px; letter-spacing: .08em; }
 .countdown-section .ornament span { background: rgba(215, 188, 124, .55); }
 .countdown-grid { display: flex; justify-content: center; gap: clamp(14px, 5vw, 58px); margin-top: 29px; }
@@ -304,14 +302,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .button-filled { width: fit-content; min-width: 180px; background: var(--maroon); color: var(--ivory); }
 .button-filled:hover { background: var(--maroon-dark); }
 .form-confirmation { margin: 0; padding: 11px 13px; border-left: 3px solid var(--gold); background: #f3ead7; color: var(--maroon-dark); font-size: 17px; }
-.privacy-note { margin: -8px 0 0; color: #806d5d; font-size: 14px; font-style: italic; }
-
 .contact-section { padding-top: 75px; padding-bottom: 78px; background: var(--ivory); }
 .contact-copy { color: #66544a; font-size: 20px; }
-.contact-placeholders { display: flex; justify-content: center; gap: clamp(28px, 9vw, 115px); margin-top: 30px; }
-.contact-placeholders p { display: grid; gap: 6px; margin: 0; color: var(--maroon); }
-.contact-placeholders span { color: var(--gold); font: 10px var(--serif-display); letter-spacing: .14em; text-transform: uppercase; }
-.contact-placeholders strong { font-size: 18px; font-weight: 500; }
+.contact-details { display: grid; justify-items: center; gap: 10px; margin-top: 30px; }
+.contact-family { margin: 0; color: var(--gold); font: 10px var(--serif-display); letter-spacing: .14em; text-transform: uppercase; }
+.contact-whatsapp { display: inline-flex; min-width: 0; min-height: 40px; align-items: center; gap: 8px; padding: 8px 15px; color: var(--ivory); text-decoration: none; }
+.contact-whatsapp span { display: grid; gap: 2px; text-align: left; }
+.contact-whatsapp strong { font-size: 15px; font-weight: 500; }
+.contact-whatsapp small { color: #e5d7c1; font-size: 13px; }
+.contact-whatsapp .whatsapp-icon { width: 24px; height: 24px; }
+.whatsapp-icon { width: 30px; height: 30px; fill: #25d366; }
 .site-footer { padding: 36px 20px 30px; background: #381924; color: #e5d7c1; text-align: center; }
 .footer-flower { color: var(--gold-light); font-size: 25px; }
 .site-footer p { margin: 6px 0; font-size: 17px; }
@@ -393,19 +393,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   transform: translate(-50%, -50%);
   animation: halo-breathe 5s ease-in-out infinite;
 }
-.prelude-overline { margin: 0; color: #8e6e3d; font: 10px var(--serif-display); letter-spacing: .24em; text-transform: uppercase; }
-.prelude-mantra { margin: 12px 0 7px; color: var(--gold); font: 500 13px var(--serif-display); letter-spacing: .2em; text-transform: uppercase; }
-.prelude-title { max-width: 640px; margin: 8px auto 0; color: var(--maroon); font: 500 clamp(20px, 3.2vw, 32px)/1.35 var(--serif-display); }
+.prelude-mantra { margin: 0 0 18px; color: var(--gold); font: 500 clamp(18px, 3vw, 25px)/1.6 "Noto Serif Devanagari", serif; }
 .prelude-frame .ornament { margin: 13px auto; }
-.prelude-prompt { margin: 10px 0; color: var(--muted); font-size: 19px; font-style: italic; }
 .prelude-photo-pair { display: grid; width: min(100%, 530px); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 4vw, 34px); margin: 17px auto 13px; }
 .prelude-photo-card { min-width: 0; margin: 0; }
 .prelude-photo-frame { padding: 6px; border: 1px solid var(--gold); background: var(--ivory); box-shadow: 0 10px 24px rgba(73, 39, 31, .12); }
 .prelude-photo-frame img { display: block; width: 100%; aspect-ratio: 4 / 4.3; object-fit: cover; background: #e9dcc4; }
+.prelude-photo-frame img.prelude-ganesha { object-fit: contain; }
 .prelude-photo-card figcaption { margin-top: 8px; color: var(--maroon); font: 10px var(--serif-display); letter-spacing: .1em; text-transform: uppercase; }
-.prelude-couple { margin: 6px 0; color: var(--maroon); font: 500 clamp(22px, 4vw, 32px) var(--serif-display); }
-.prelude-couple span { color: var(--gold); font-size: .75em; }
-.prelude-date { margin: 6px 0 20px; color: #826b51; font: 12px var(--serif-display); letter-spacing: .17em; }
 .prelude-open { gap: 12px; min-width: 205px; }
 .prelude-open span { color: #e5ca87; font-size: 18px; transition: transform .2s; }
 .prelude-open:hover span { transform: translateX(4px); }
@@ -433,7 +428,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   box-shadow: 0 0 0 17px rgba(178, 138, 69, .06), 0 0 0 34px rgba(178, 138, 69, .04);
   content: "";
 }
-.unfurl-scroll { position: relative; width: min(86vw, 620px); transform-origin: top center; animation: scroll-unfurl 1.55s cubic-bezier(.2,.72,.24,1) both; }
+.unfurl-scroll { position: relative; width: min(86vw, 620px); transform-origin: top center; animation: scroll-unfurl 1.8s cubic-bezier(.2,.72,.24,1) both; }
 .scroll-paper {
   position: relative;
   display: flex;
@@ -489,7 +484,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .prelude-photo-pair { gap: 12px; margin-top: 13px; }
   .prelude-photo-frame { padding: 4px; }
   .prelude-mantra { font-size: 11px; }
-  .prelude-prompt { font-size: 17px; }
   .prelude-corner-top { top: 1%; left: 2%; }
   .prelude-corner-bottom { right: 2%; bottom: 1%; }
   .site-header { min-height: 68px; padding: 0 22px; }
@@ -515,8 +509,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .event-description { font-size: 16px; }
   .event-date { font-size: 16px; }
   .event-venue { font-size: 15px; }
-  .time-field { align-items: flex-start; flex-direction: column; }
-  .time-field input { width: 100%; }
   .calendar-button { font-size: 14px; }
   .gallery-grid { gap: 10px; }
   .gallery-tile { border-width: 3px; }
@@ -525,13 +517,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .rsvp-heading { position: static; }
   .rsvp-heading > p:last-child { max-width: 500px; }
   .rsvp-form { padding: 24px 20px; }
-  .contact-placeholders { flex-direction: column; gap: 18px; }
 }
 @media (max-width: 420px) {
   .prelude-frame { padding: 27px 14px; }
-  .prelude-title { font-size: 19px; }
   .prelude-photo-card figcaption { font-size: 9px; }
-  .prelude-date { letter-spacing: .1em; }
   .scroll-paper { min-height: 58svh; }
   .scroll-paper .ornament { margin: 16px auto; }
   .hero h1 { font-size: clamp(36px, 10vw, 45px); }
@@ -542,8 +531,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .event-art { margin-bottom: 9px; }
   .event-venue { margin-top: 4px; }
   .event-actions { margin-top: 10px; }
-  .time-field { align-items: center; flex-direction: row; }
-  .time-field input { width: 118px; }
   .countdown-grid { gap: 8px; }
   .countdown-unit { min-width: 63px; }
   .countdown-unit strong { font-size: 31px; }
@@ -558,7 +545,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .prelude-frame { padding-top: 20px; padding-bottom: 20px; }
   .prelude-photo-pair { width: min(100%, 390px); margin-top: 8px; margin-bottom: 8px; }
   .prelude-photo-frame img { max-height: 22vh; }
-  .prelude-mantra { margin-top: 5px; }
   .prelude-frame .ornament { margin: 7px auto; }
-  .prelude-prompt { margin: 5px 0; }
 }

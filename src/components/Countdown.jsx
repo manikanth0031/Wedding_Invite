@@ -24,7 +24,7 @@ export default function Countdown() {
   return (
     <section className="countdown-section" aria-label="Countdown to the Muhurtham">
       <div className="countdown-inner">
-        <p className="eyebrow">Until we say “I do”</p>
+        <p className="eyebrow countdown-message">Counting down to their big day!❤️</p>
         <h2 className="section-title">The Muhurtham</h2>
         <p className="countdown-date">21 February 2027</p>
         <Ornament>❈</Ornament>

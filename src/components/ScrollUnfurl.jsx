@@ -5,7 +5,7 @@ export default function ScrollUnfurl({ onComplete }) {
   const completed = useRef(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(finishOpening, 1800);
+    const timer = window.setTimeout(finishOpening, 2100);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -22,7 +22,7 @@ export default function ScrollUnfurl({ onComplete }) {
         <div className="scroll-paper">
           <p className="eyebrow">With the blessings of our families</p>
           <Ornament>❦</Ornament>
-          <h1>Tarun Kumar <span>&amp;</span> Sridevi</h1>
+          <h1>Tarun <span>&amp;</span> Sridevi</h1>
           <p className="scroll-invitation-copy">
             Joyfully invite you to join them as they begin their life together.
           </p>
