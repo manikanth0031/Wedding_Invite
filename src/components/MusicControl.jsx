@@ -1,49 +1,32 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 
-const notes = [392, 493.88, 587.33, 493.88, 440, 523.25, 659.25, 523.25];
+const LOOP_START = 90;
+const LOOP_END = 112;
+const musicSource = `${import.meta.env.BASE_URL}images/wedding-photos/${encodeURI(
+  'Seetha Kalyanam Lyrical _ Ranarangam Songs _ Sharwanand, Kalyani Priyadarshan _ Sudheer Varma.mp3',
+)}`;
 
 const MusicControl = forwardRef(function MusicControl({ visible }, ref) {
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState('');
-  const audioContext = useRef(null);
-  const interval = useRef(null);
-  const noteIndex = useRef(0);
+  const audio = useRef(null);
   const starting = useRef(false);
 
-  useEffect(() => () => {
-    window.clearInterval(interval.current);
-    void audioContext.current?.close();
-  }, []);
-
-  function playNote() {
-    const context = audioContext.current;
-    if (!context || context.state !== 'running') return;
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-    const start = context.currentTime;
-    oscillator.type = 'sine';
-    oscillator.frequency.value = notes[noteIndex.current % notes.length];
-    noteIndex.current += 1;
-    gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(0.035, start + 0.06);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.62);
-    oscillator.connect(gain);
-    gain.connect(context.destination);
-    oscillator.start(start);
-    oscillator.stop(start + 0.65);
+  function handleLoadedMetadata() {
+    if (starting.current && audio.current) {
+      audio.current.currentTime = LOOP_START;
+    }
   }
 
   async function startMusic() {
-    if (starting.current || interval.current) return;
+    if (starting.current || !audio.current?.paused) return;
     starting.current = true;
     setError('');
     try {
-      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextConstructor) throw new Error('Audio playback is not supported in this browser.');
-      audioContext.current ??= new AudioContextConstructor();
-      await audioContext.current.resume();
-      playNote();
-      interval.current = window.setInterval(playNote, 720);
+      if (audio.current.currentTime < LOOP_START || audio.current.currentTime >= LOOP_END) {
+        audio.current.currentTime = LOOP_START;
+      }
+      await audio.current.play();
       setPlaying(true);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Could not start the music.');
@@ -54,30 +37,39 @@ const MusicControl = forwardRef(function MusicControl({ visible }, ref) {
 
   useImperativeHandle(ref, () => ({ start: startMusic }), [startMusic]);
 
-  async function toggleMusic() {
-    if (!playing) {
-      await startMusic();
-      return;
-    }
-    window.clearInterval(interval.current);
-    interval.current = null;
+  function pauseMusic() {
+    audio.current?.pause();
     setPlaying(false);
-    try {
-      await audioContext.current?.suspend();
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Could not pause the music.');
+  }
+
+  function keepMusicInLoop() {
+    if (audio.current?.currentTime >= LOOP_END) {
+      audio.current.currentTime = LOOP_START;
     }
   }
 
-  if (!visible) return null;
-
   return (
-    <div className="music-control">
-      <button className="music-button" type="button" onClick={toggleMusic} aria-pressed={playing}>
-        <span aria-hidden="true">{playing ? 'Ⅱ' : '♫'}</span>
-        {playing ? 'Pause music' : 'Play music'}
-      </button>
-      {error && <span className="music-error" role="status">{error}</span>}
+    <div className={visible ? 'music-control' : undefined}>
+      <audio
+        ref={audio}
+        src={musicSource}
+        hidden
+        preload="auto"
+        onLoadedMetadata={handleLoadedMetadata}
+        onTimeUpdate={keepMusicInLoop}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => setError('Could not load the wedding music.')}
+      />
+      {visible && (
+        <>
+          <button className="music-button" type="button" onClick={pauseMusic} aria-pressed={playing} disabled={!playing}>
+            <span aria-hidden="true">{playing ? 'Ⅱ' : '♫'}</span>
+            {playing ? 'Pause music' : 'Music paused'}
+          </button>
+          {error && <span className="music-error" role="status">{error}</span>}
+        </>
+      )}
     </div>
   );
 });
