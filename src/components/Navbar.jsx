@@ -12,7 +12,9 @@ export default function Navbar() {
 
   return (
     <header className="site-header">
-      <a className="nav-brand" href="#home" aria-label="Tarun and Sridevi, home">T <span>♥</span> S</a>
+      <a className="nav-brand" href="#home" aria-label="Shivaji, home">
+        <img src={`${import.meta.env.BASE_URL}images/wedding-photos/Shivaji.png`} alt="Shivaji" />
+      </a>
       <button
         className="menu-toggle"
         type="button"

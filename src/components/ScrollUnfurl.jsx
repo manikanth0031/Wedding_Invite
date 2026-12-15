@@ -5,7 +5,7 @@ export default function ScrollUnfurl({ onComplete }) {
   const completed = useRef(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(finishOpening, 2100);
+    const timer = window.setTimeout(finishOpening, 4500);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -20,13 +20,9 @@ export default function ScrollUnfurl({ onComplete }) {
       <article className="unfurl-scroll" onAnimationEnd={finishOpening}>
         <div className="scroll-rod scroll-rod-top" aria-hidden="true" />
         <div className="scroll-paper">
-          <p className="eyebrow">With the blessings of our families</p>
           <Ornament>❦</Ornament>
-          <h1>Tarun <span>&amp;</span> Sridevi</h1>
-          <p className="scroll-invitation-copy">
-            Joyfully invite you to join them as they begin their life together.
-          </p>
-          <p className="scroll-wedding-date">19 — 21 February 2027</p>
+          <h1>The Jadhav Parivaar</h1>
+          <p className="scroll-invitation-copy">Welcomes You to our celebrations</p>
           <Ornament>❀</Ornament>
         </div>
         <div className="scroll-rod scroll-rod-bottom" aria-hidden="true" />
